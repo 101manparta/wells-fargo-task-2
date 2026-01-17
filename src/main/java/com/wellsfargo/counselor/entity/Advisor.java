@@ -1,10 +1,8 @@
 package com.wellsfargo.counselor.entity;
 
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Advisor {
@@ -28,16 +26,24 @@ public class Advisor {
     @Column(nullable = false)
     private String email;
 
-    protected Advisor() {
+    // TAMBAHKAN FIELD BARU
+    @Column(nullable = false)
+    private String hireDate;
 
+    // TAMBAHKAN RELASI KE CLIENT
+    @OneToMany(mappedBy = "advisor", cascade = CascadeType.ALL)
+    private List<Client> clients = new ArrayList<>();
+
+    protected Advisor() {
     }
 
-    public Advisor(String firstName, String lastName, String address, String phone, String email) {
+    public Advisor(String firstName, String lastName, String address, String phone, String email, String hireDate) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
         this.phone = phone;
         this.email = email;
+        this.hireDate = hireDate;
     }
 
     public Long getAdvisorId() {
@@ -82,5 +88,28 @@ public class Advisor {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    // GETTER DAN SETTER BARU
+    public String getHireDate() {
+        return hireDate;
+    }
+
+    public void setHireDate(String hireDate) {
+        this.hireDate = hireDate;
+    }
+
+    public List<Client> getClients() {
+        return clients;
+    }
+
+    public void setClients(List<Client> clients) {
+        this.clients = clients;
+    }
+
+    // HELPER METHOD
+    public void addClient(Client client) {
+        clients.add(client);
+        client.setAdvisor(this);
     }
 }
